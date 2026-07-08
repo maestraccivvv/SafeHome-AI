@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard | SafeHome AI</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <h2>🏡 SafeHome AI</h2>
+<div class="perfil-sidebar">
+
+    <div class="foto-perfil">
+
+        M
+
+    </div>
+
+    <h3 id="nombrePerfil">
+
+        María
+
+    </h3>
+
+    <p>
+
+        Usuario Premium ⭐
+
+    </p>
+
+</div>
+        <ul>
+
+    <li id="menuInicio">🏠 Inicio</li>
+
+    <li id="menuVivienda">🏡 Mi vivienda</li>
+
+    <li id="menuAnalisis">📊 Análisis de riesgo</li>
+
+    <li id="menuSeguras">📍 Zonas seguras</li>
+
+    <li id="menuMejoras">🛠 Plan de mejoras</li>
+
+    <li id="menuGuias">📖 Guías</li>
+
+    <li id="menuHistorial">🕒 Historial</li>
+
+    <li id="menuCuenta">👤 Cuenta</li>
+
+</ul>
+
+    </aside>
+
+    <main class="contenido">
+<div class="topbar">
+
+    <div class="suscripcion">
+
+        <strong>💳 Suscripción activa</strong>
+
+        <span>S/5 al mes</span>
+
+    </div>
+
+    <div class="usuario">
+
+        <span id="campana">🔔</span>
+
+        <span class="foto">👤</span>
+
+        <span id="nombreUsuario"></span>
+
+    </div>
+
+</div>
+    <div class="encabezado">
+
+        <div>
+
+            <h1 id="saludo">¡Hola! 👋</h1>
+
+            <p>
+                Aquí podrás analizar tu vivienda, conocer los riesgos y recibir un plan personalizado para proteger a tu familia.
+            </p>
+
+        </div>
+
+        <button class="btn-escanear" id="btnEscanear">
+    📷 Escanear mi casa
+</button>
+<div id="modalEscaner" class="modal">
+
+    <div class="modal-contenido">
+
+        <h2>📷 Escanear vivienda</h2>
+
+        <p>
+            Sube fotografías de tu vivienda para que SafeHome AI genere un análisis.
+        </p>
+
+        <div class="zona-subida">
+
+            🏡
+
+            <p>Arrastra imágenes aquí o selecciónalas.</p>
+
+            <button id="btnSubir">
+                Seleccionar imágenes
+            </button>
+<input
+type="file"
+id="inputImagenes"
+accept="image/*"
+multiple
+style="display:none;">
+        </div>
+
+        <div class="acciones-modal">
+
+            <button id="btnCancelar">
+                Cancelar
+            </button>
+
+            <button id="btnAnalizar">
+                Analizar vivienda
+            </button>
+<div id="progresoIA" class="progreso-ia">
+
+    <h3>🤖 Analizando vivienda...</h3>
+
+    <div class="barra">
+
+        <div id="barraInterna" class="barra-interna"></div>
+
+    </div>
+
+    <p id="textoEstado">
+
+        Preparando análisis...
+
+    </p>
+
+</div>
+        </div>
+
+    </div>
+
+</div>
+    </div>
+
+
+    <div class="tarjeta-principal">
+
+        <div class="imagen-casa">
+
+            🏡
+
+        </div>
+
+        <div class="info-riesgo">
+
+            <h2>Nivel de riesgo general</h2>
+
+           <div class="riesgo moderado" id="nivelRiesgo">
+    Moderado
+</div>
+
+            <p>
+                Tu vivienda presenta algunos riesgos que pueden reducirse siguiendo las recomendaciones.
+            </p>
+
+            <button id="btnDetalles">
+    Ver detalles
+</button>
+
+        </div>
+
+    </div>
+    <div id="modalDetalles" class="modal">
+
+    <div class="modal-contenido">
+
+        <h2>🏡 Detalles del análisis</h2>
+
+        <h3>📊 Nivel de riesgo</h3>
+
+        <p>🟡 Moderado</p>
+
+        <hr>
+
+        <p>🏠 Cimientos: ✅ Buen estado</p>
+
+        <p>🧱 Muros: 🟡 Pequeñas grietas detectadas.</p>
+
+        <p>🏠 Techo: 🟢 Sin daños.</p>
+
+        <p>📐 Columnas: 🟢 Estables.</p>
+
+        <p>💧 Humedad: 🔴 Detectada en una pared.</p>
+
+        <hr>
+
+        <h3>💡 Recomendaciones</h3>
+
+        <ul>
+
+            <li>Reparar grietas del muro norte.</li>
+
+            <li>Revisar drenaje.</li>
+
+            <li>Inspeccionar instalaciones eléctricas.</li>
+
+        </ul>
+
+        <button id="cerrarDetalles">
+
+            Cerrar
+
+        </button>
+
+    </div>
+
+</div>
+<div id="modalMenu" class="modal">
+
+    <div class="modal-contenido">
+
+        <h2 id="tituloModal"></h2>
+
+        <div id="contenidoModal">
+
+        </div>
+
+        <button id="cerrarMenu">
+
+            Cerrar
+
+        </button>
+
+    </div>
+
+</div>
+    <div class="estadisticas">
+
+    <h2>📊 Resumen de tu vivienda</h2>
+
+    <div class="estadistica">
+
+        <span>Zonas seguras</span>
+
+        <div class="barra">
+            <div class="verde" id="barraVerde"></div>
+        </div>
+
+        <strong id="textoVerde">65%</strong>
+
+    </div>
+
+    <div class="estadistica">
+
+        <span>Zonas de riesgo</span>
+
+        <div class="barra">
+            <div class="rojo" id="barraRoja"></div>
+        </div>
+
+        <strong id="textoRojo">25%</strong>
+
+    </div>
+
+    <div class="estadistica">
+
+        <span>Precaución</span>
+
+        <div class="barra">
+            <div class="amarillo" id="barraAmarilla"></div>
+        </div>
+
+        <strong id="textoAmarillo">10%</strong>
+
+    </div>
+
+</div>
+<div class="panel-derecho">
+
+    <div class="card">
+
+        <h3>🟢 Zonas seguras</h3>
+
+        <p>
+            Hemos identificado las habitaciones más seguras de tu vivienda.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>🌎 Tipo de desastre</h3>
+
+        <p>
+            Según tu ubicación, el mayor riesgo es un <b>sismo.</b>
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>💡 Consejos rápidos</h3>
+
+        <ul>
+
+            <li>Asegura los muebles altos.</li>
+
+            <li>Mantén libres los pasillos.</li>
+
+            <li>Ten lista una mochila de emergencia.</li>
+
+        </ul>
+
+    </div>
+
+</div>
+<div class="prioridades">
+
+    <h2>🏠 Prioridades de mejora para tu vivienda</h2>
+
+    <div class="mejoras">
+
+        <div class="mejora">
+
+            <div class="numero">1</div>
+
+            <h3>Refuerzo de muros</h3>
+
+            <p>Reduce el riesgo de colapso durante un sismo.</p>
+
+            <span>Prioridad: Alta</span>
+
+        </div>
+
+        <div class="mejora">
+
+            <div class="numero">2</div>
+
+            <h3>Asegurar techo</h3>
+
+            <p>Evita desprendimientos por fuertes vientos.</p>
+
+            <span>Prioridad: Media</span>
+
+        </div>
+
+        <div class="mejora">
+
+            <div class="numero">3</div>
+
+            <h3>Reforzar columnas</h3>
+
+            <p>Mejora la estabilidad estructural.</p>
+
+            <span>Prioridad: Alta</span>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="actividad">
+
+    <h2>📅 Actividad reciente</h2>
+
+    <div class="evento">
+
+        <div class="icono">📷</div>
+
+        <div>
+
+            <h4>Escaneo completado</h4>
+
+            <p>Hace 15 minutos</p>
+
+        </div>
+
+    </div>
+
+    <div class="evento">
+
+        <div class="icono">📊</div>
+
+        <div>
+
+            <h4>Análisis generado</h4>
+
+            <p>Riesgo moderado detectado</p>
+
+        </div>
+
+    </div>
+
+    <div class="evento">
+
+        <div class="icono">🛠</div>
+
+        <div>
+
+            <h4>Plan de mejoras disponible</h4>
+
+            <p>3 recomendaciones nuevas</p>
+
+        </div>
+
+    </div>
+
+</div>
+</main>
+
+</div>
+<script src="js/script.js"></script>
+</body>
+
+</html>

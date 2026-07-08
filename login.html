@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iniciar sesión - SafeHome AI</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#dff5e5,#eef7ff);
+}
+
+.login-box{
+
+background:white;
+padding:40px;
+width:400px;
+
+border-radius:20px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.12);
+
+text-align:center;
+
+}
+
+h1{
+
+color:#2d6a4f;
+
+margin-bottom:10px;
+
+}
+
+p{
+
+color:#666;
+
+margin-bottom:30px;
+
+}
+
+input{
+
+width:100%;
+
+padding:15px;
+
+margin-bottom:18px;
+
+border:1px solid #ddd;
+
+border-radius:10px;
+
+font-size:16px;
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+background:#2d8a4b;
+
+color:white;
+
+border:none;
+
+border-radius:10px;
+
+font-size:17px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#236d3c;
+
+transform:scale(1.03);
+
+}
+
+a{
+
+display:block;
+
+margin-top:20px;
+
+text-decoration:none;
+
+color:#2d8a4b;
+
+font-weight:bold;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h1>🏡 SafeHome AI</h1>
+
+<p>Inicia sesión para analizar tu vivienda.</p>
+
+<input type="text" id="nombre" placeholder="Nombre completo">
+
+<input type="email" placeholder="Correo electrónico">
+
+<input type="password" placeholder="Contraseña">
+
+<button onclick="window.location.href='dashboard.html'">
+Iniciar sesión
+</button>
+
+<a href="registro.html">¿No tienes cuenta? Regístrate</a>
+
+</div>
+<script>
+
+function iniciarSesion(){
+
+    const nombre = document.getElementById("nombre").value;
+
+    localStorage.setItem("nombreUsuario", nombre);
+
+    window.location.href = "dashboard.html";
+
+}
+
+</script>
+</body>
+</html>
